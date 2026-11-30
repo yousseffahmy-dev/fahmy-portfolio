@@ -6,7 +6,7 @@ Personal portfolio of **Youssef Fahmy**, an e-commerce web developer and co-foun
 
 ## Live site
 
-Hosted with GitHub Pages. The link appears in this repository's **About** section.
+**[fahmy.boostrank.net](https://fahmy.boostrank.net/)**: hosted on Cloudflare Pages.
 
 ## What's inside
 
@@ -18,14 +18,14 @@ Hosted with GitHub Pages. The link appears in this repository's **About** sectio
 ## Tech
 
 - One-file static site: plain HTML, CSS and JavaScript, no build step
-- Inter font from Google Fonts
-- WebP images and MP4 video for fast loading
-- Responsive layout with scroll-based theme changes
+- Self-hosted Inter variable font (no third-party font requests)
+- Responsive AVIF/WebP images with `srcset`, and lazy-loaded MP4 previews
+- MacBook-notch navigation, smooth scrolling and scroll-based theme changes
 
 ## Run locally
 
 ```bash
-git clone https://github.com/<your-username>/fahmy-portfolio.git
+git clone https://github.com/yousseffahmy-dev/fahmy-portfolio.git
 cd fahmy-portfolio
 open index.html
 ```
