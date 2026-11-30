@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAHMY — E-commerce Web Developer</title>
+<meta name="description" content="FAHMY — E-commerce web developer and co-founder of Boost & Rank. Shopify and Vondera stores built for a higher conversion rate.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#141414;--mute:#6b6b6b;--line:#e4e4e4;--blue:#295bff;--bg:#fff}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip;transition:background-color .7s ease,color .7s ease;-webkit-font-smoothing:antialiased}
+body.dark{--bg:#141414;--ink:#fff;--mute:#9a9a9a;--line:#2c2c2c}
+body.sky{--bg:#c9d7ff;--ink:#0d1533;--mute:#4a5680;--line:#a9bdf5}
+body.navy{--bg:#0c1a4f;--ink:#fff;--mute:#a8b4dc;--line:#2c3c78}
+a{color:inherit}
+img{display:block;max-width:100%}
+h1,h2,h3{margin:0;font-weight:800;letter-spacing:-.035em;line-height:1}
+.w{max-width:1400px;margin:0 auto;padding:0 clamp(16px,5.4vw,80px)}
+.up{text-transform:uppercase;letter-spacing:.04em;font-size:12px;font-weight:500}
+/* pill buttons */
+.pill{display:inline-flex;align-items:center;gap:6px;text-decoration:none;cursor:pointer;background:none;border:0;padding:0;color:inherit;font:inherit}
+.pill b{display:inline-flex;align-items:center;gap:8px;height:30px;padding:0 10px;border:1.5px solid currentColor;border-radius:4px;background:var(--bg);text-transform:uppercase;letter-spacing:.05em;font-size:11.5px;font-weight:500;transition:background .25s,color .25s}
+.pill i{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:4px;background:var(--blue);color:#fff;font-style:normal;font-size:15px;transition:transform .25s}
+.pill:hover i{transform:translateX(3px)}
+.pill:hover b{background:var(--ink);color:var(--bg)}
+.pill:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+/* header */
+header{position:fixed;top:0;left:0;right:0;z-index:50;pointer-events:none}
+header .w{display:flex;justify-content:flex-end;align-items:center;padding-top:18px}
+.logo{position:fixed;top:19px;left:calc(max(0px,(100vw - 1400px)/2) + clamp(16px,5.4vw,80px));z-index:55;mix-blend-mode:difference;color:#fff;text-decoration:none;display:block;pointer-events:auto}
+.logo .ltr{display:flex;font-weight:900;font-size:31px;letter-spacing:-.025em;line-height:1}
+.logo .c{display:inline-block;height:1em;overflow:hidden}
+.logo .c i{display:block;font-style:normal;height:1em;transition:transform .6s cubic-bezier(.7,0,.2,1);animation:rise .9s cubic-bezier(.2,.7,.2,1) backwards}
+.logo:hover .c i,.logo.roll .c i{transform:translateY(-100%)}
+@keyframes rise{from{transform:translateY(110%)}}
+.navr{pointer-events:auto;display:flex;gap:8px;align-items:center}
+@media(max-width:640px){.navr .hide{display:none}.logo .ltr{font-size:24px}.logo{top:21px}}
+/* fixed ask pill + cursor */
+.avail{position:fixed;left:26px;bottom:20px;z-index:40;display:flex;align-items:center;gap:10px;background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:6px 6px 6px 12px;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;font-weight:500;box-shadow:0 6px 20px rgba(0,0,0,.06);transition:background-color .7s;text-decoration:none}
+.avail .g{width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 0 rgba(34,197,94,.5);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}}
+.avail b{display:inline-flex;align-items:center;height:24px;padding:0 8px;border-radius:3px;background:var(--blue);color:#fff;font-weight:600}
+@media(max-width:640px){.avail{left:12px;bottom:12px}.avail .t{display:none}}
+.dot{position:fixed;left:0;top:0;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--blue);z-index:60;pointer-events:none;transition:width .3s cubic-bezier(.2,.7,.2,1),height .3s cubic-bezier(.2,.7,.2,1),margin .3s cubic-bezier(.2,.7,.2,1),opacity .3s;opacity:0;display:grid;place-items:center;color:#fff;font:700 0/1 Inter,sans-serif;letter-spacing:.1em;overflow:hidden}
+.dot.click{width:104px;height:104px;margin:-52px 0 0 -52px;opacity:1!important;font-size:13px;box-shadow:0 12px 30px -8px rgba(41,91,255,.6)}
+.pj .media{cursor:none}
+@media(hover:none){.pj .media{cursor:auto}}
+.dot.big{width:56px;height:56px;margin:-28px 0 0 -28px;opacity:.25!important}
+@media(hover:none){.dot{display:none}}
+/* hero */
+.hero{position:relative;height:100vh;min-height:620px;overflow:hidden}
+.hin{position:absolute;inset:0;will-change:transform}
+.tile{position:absolute;border-radius:6px;overflow:hidden;box-shadow:0 10px 30px -12px rgba(0,0,0,.25);opacity:0;transform:scale(.85) translateY(20px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.tile img{width:100%;height:100%;object-fit:cover}
+.loaded .tile{opacity:1;transform:none}
+.tile>div{width:100%;height:100%;animation:fl 7s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.hc{position:absolute;left:50%;top:50%;transform:translate(-50%,-46%);width:min(760px,92vw);text-align:center;z-index:2}
+.hc h1{font-size:clamp(32px,3.4vw,50px);letter-spacing:-.03em;line-height:1.05;text-wrap:balance}
+.hc p{margin:18px auto 0;max-width:560px;font-size:15.5px;line-height:1.5;text-wrap:balance}
+.hc>*{opacity:0;transform:translateY(24px);transition:opacity 1s .35s,transform 1s .35s cubic-bezier(.2,.7,.2,1)}
+.loaded .hc>*{opacity:1;transform:none}
+.scue{position:absolute;right:clamp(16px,5.4vw,80px);bottom:22px;z-index:3}
+/* reel */
+.reel{position:relative;height:320vh}
+.stage{position:sticky;top:0;height:100vh;overflow:hidden;isolation:isolate}
+.slides,.slides video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.slides{background:#fff}
+.mask{position:absolute;inset:0;background:#fff;mix-blend-mode:screen;display:grid;place-items:center;will-change:transform}
+.mask h2{font-size:clamp(90px,21.5vw,420px);font-weight:900;letter-spacing:-.045em;color:#000;line-height:.8}
+/* work list */
+.wl{padding:120px 0 100px}
+.big2{font-size:clamp(44px,8.2vw,120px);letter-spacing:-.04em;line-height:1;text-wrap:balance}
+.scrub .wd{display:inline-block;opacity:.15;will-change:opacity,transform}
+.pgrid{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(16px,3vw,48px);row-gap:110px;margin-top:56px}
+.pj{text-decoration:none;display:block}
+.pj .im{overflow:hidden;border-radius:6px;background:#222;clip-path:inset(18% 0 0 0 round 6px);transition:clip-path 1.2s cubic-bezier(.2,.7,.2,1)}
+.pj.in .im{clip-path:inset(0 0 0 0 round 6px)}
+.pj .im img,.pj .im video{display:block;width:100%;height:100%;object-fit:cover;object-position:top;transform:scale(1.12);transition:transform 1.4s cubic-bezier(.2,.7,.2,1)}
+.pj.in .im img,.pj.in .im video{transform:scale(1)}
+.pj:hover .im img,.pj:hover .im video{transform:scale(1.04)}
+.media{position:relative}
+.phone{position:absolute;right:4%;bottom:-7%;width:19%;border:6px solid #0e0e0e;border-radius:22px;overflow:hidden;background:#0e0e0e;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);opacity:0;transform:translateY(40px);transition:opacity 1s .4s,transform 1.2s .4s cubic-bezier(.2,.7,.2,1)}
+.phone .scr{position:relative;aspect-ratio:9/19.2;border-radius:15px;overflow:hidden;background:#fff}
+.phone .scr>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .7s}
+.phone .scr>.on{opacity:1}
+.A .phone,.B .phone{width:27%}
+.L .phone,.R .phone{width:17%}
+.pj.in .phone{opacity:1;transform:none}
+.pj .media+h3{margin-top:34px}
+.pj h3{font-size:clamp(28px,2.8vw,40px);letter-spacing:-.03em;margin-top:22px}
+.pj p{margin:10px 0 0;color:var(--mute);font-size:15px;max-width:620px}
+.pj .meta{margin-top:12px;color:var(--mute)}
+.L{grid-column:1/span 10}.L .im{aspect-ratio:16/8.2}
+.R{grid-column:3/span 10}.R .im{aspect-ratio:16/8.2}
+.A{grid-column:1/span 6}.A .im{aspect-ratio:4/3}
+.B{grid-column:7/span 6;margin-top:30px}.B .im{aspect-ratio:4/4.6}
+.ph{display:grid;place-items:center;width:100%;height:100%;background:linear-gradient(140deg,#0c1a4f,#295bff)}
+.more{display:flex;justify-content:flex-end;margin-top:100px}
+@media(max-width:760px){.pgrid{row-gap:64px}.L,.R,.A,.B{grid-column:1/-1;margin-top:0}.B .im{aspect-ratio:4/3}}
+/* statement */
+.st{padding:140px 0 60px}
+.row{display:flex;align-items:center;gap:clamp(12px,1.6vw,24px);margin:26px 0;will-change:transform}
+.row h2{font-size:clamp(40px,7.4vw,112px);letter-spacing:-.035em;white-space:nowrap;text-transform:uppercase;line-height:.9}
+.row .strip{flex:1;height:clamp(56px,7vw,100px);border-radius:6px;overflow:hidden}
+.row .strip img{width:100%;height:100%;object-fit:cover}
+@media(max-width:760px){.row{flex-wrap:wrap}.row .strip{flex-basis:100%;order:2}}
+/* services */
+.sv{padding:110px 0 120px}
+.svh{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:start;margin-bottom:56px}
+.svh h2{font-size:clamp(24px,2.2vw,32px);letter-spacing:-.02em}
+.svh p{margin:0;font-size:15px;max-width:470px}
+@media(max-width:760px){.svh{grid-template-columns:1fr}}
+.mq{border-bottom:1px solid var(--line)}
+.mq:first-of-type{border-top:0}
+.mrow{display:block;width:100%;background:none;border:0;padding:0;color:inherit;cursor:pointer;overflow:hidden;font:inherit;text-align:left}
+.track{display:flex;width:max-content;animation:mq 26s linear infinite}
+.mq:nth-child(even) .track{animation-direction:reverse}
+.track span{display:flex;align-items:center;gap:clamp(24px,3vw,48px);padding:clamp(22px,2.6vw,38px) clamp(12px,1.5vw,24px);font-weight:800;letter-spacing:-.03em;font-size:clamp(40px,6.4vw,96px);text-transform:uppercase;white-space:nowrap;line-height:1}
+.track svg{flex:none;width:clamp(44px,5vw,78px);height:auto}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mrow:hover .track{animation-play-state:paused}
+.det{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s cubic-bezier(.2,.7,.2,1)}
+.det>div{overflow:hidden}
+.mq.open .det{grid-template-rows:1fr}
+.mq.open .mrow{display:none}
+.dbox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end;padding:44px 0 40px}
+.dbox h3{font-size:clamp(34px,4vw,56px);text-transform:uppercase;letter-spacing:-.03em}
+.dbox h4{margin:24px 0 10px;font-size:17px;font-weight:600}
+.dbox p{margin:0;max-width:620px;font-size:15px;color:var(--mute)}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.tags span{border:1px solid var(--line);border-radius:4px;padding:4px 8px;font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:var(--mute)}
+@media(max-width:760px){.dbox{grid-template-columns:1fr}}
+/* partners */
+.pt{padding:110px 0}
+.ptg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.pc{border:1px solid var(--line);border-radius:6px;padding:26px;display:flex;flex-direction:column;gap:12px;background:var(--bg);transition:transform .4s,box-shadow .4s}
+.pc:hover{transform:translateY(-6px);box-shadow:0 30px 50px -30px rgba(0,0,0,.3)}
+.pc .lg{height:118px;border-radius:4px;background:#fff;border:1px solid #ececec;display:grid;place-items:center;margin-bottom:10px;padding:0 24px}
+.pc .lg img{max-width:78%;max-height:44px}
+.pc .lg.tnd{background:#111;border-color:#111;color:#fff;display:flex;align-items:baseline;justify-content:center;gap:8px}
+.pc .lg.tnd b{font-size:42px;font-weight:900;letter-spacing:.08em}.pc .lg.tnd small{font-size:12px;text-transform:uppercase;letter-spacing:.3em;color:#bbb}
+.pc .lg.bnr{display:flex;align-items:center;justify-content:center;background:#f5f7fa;color:#1b2234;font-weight:900;font-size:32px;letter-spacing:-.04em}.pc .lg.bnr i{color:var(--blue);font-style:normal}
+.pc h3{font-size:28px;letter-spacing:-.03em}
+.pc p{margin:0;font-size:15px;color:var(--mute)}
+.pc .up{color:var(--blue)}
+.pc a{margin-top:auto;font-size:12px;text-transform:uppercase;letter-spacing:.05em;font-weight:600;color:var(--blue);text-decoration:none}
+@media(max-width:900px){.ptg{grid-template-columns:1fr}}
+.soc{display:flex;gap:10px;flex-wrap:wrap}
+.soc a{display:inline-grid;place-items:center;width:44px;height:44px;border:1.5px solid currentColor;border-radius:4px;transition:background .25s,color .25s,border-color .25s}
+.soc a:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.soc svg{width:20px;height:20px}
+.ctsoc{margin-top:30px;display:grid;gap:12px}
+.ctsoc a{display:flex;align-items:center;gap:12px;text-decoration:none;font-size:15px}
+.ctsoc a span{display:inline-grid;place-items:center;width:38px;height:38px;border:1.5px solid currentColor;border-radius:4px}
+.ctsoc svg{width:18px;height:18px}
+/* about */
+.ab{padding:120px 0}
+.abg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,2vw,28px);margin-top:44px}
+.ph1{grid-row:span 2;border-radius:6px;overflow:hidden;background:#0a0a0a;aspect-ratio:4/5}
+.ph1 img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.ab h3{font-size:clamp(22px,1.9vw,28px);letter-spacing:-.02em;line-height:1.15}
+.ab .t p{margin:22px 0 0;font-size:15px;max-width:400px}
+.ab .t2{align-self:center;font-size:15px}
+.tools{display:grid;gap:8px;margin-top:14px}
+.tools div{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:4px;padding:8px 12px;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.tools em{font-style:normal;color:var(--mute);text-transform:none;letter-spacing:0;font-size:12.5px;text-align:right}
+.stats{grid-column:2/span 2;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:28px}
+.stats div{padding:14px 0;border-bottom:1px solid var(--line)}
+.stats b{display:block;font-size:26px;font-weight:700;letter-spacing:-.02em}
+.stats small{text-transform:uppercase;letter-spacing:.05em;font-size:11px;color:var(--mute)}
+.abg .pill{grid-column:2;margin-top:4px;justify-self:start}
+@media(max-width:860px){.abg{grid-template-columns:1fr}.ph1{grid-row:auto;max-width:460px}.stats,.abg .pill{grid-column:auto}}
+/* stores (polaroids) */
+.sr{position:relative;height:250vh}
+.srh{position:sticky;top:0;height:100vh;display:grid;place-items:center;text-align:center;z-index:1;pointer-events:none}
+.srh h2{font-size:clamp(44px,7.4vw,112px);letter-spacing:-.04em;line-height:.95}
+.pol{position:absolute;width:clamp(230px,22vw,320px);perspective:1400px;z-index:2}
+.pol .in{position:relative;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+.pol.f .in{transform:rotateY(180deg)}
+.face{background:#fff;border:1px solid #e2e2e2;border-radius:6px;padding:8px 8px 14px;backface-visibility:hidden;box-shadow:0 22px 50px -26px rgba(0,0,0,.35)}
+.face .pi{aspect-ratio:1;border-radius:3px;overflow:hidden;background:#eee}
+.face .pi img{width:100%;height:100%;object-fit:cover;object-position:top}
+.face h4{margin:12px 6px 0;font-size:19px;font-weight:700;letter-spacing:-.02em;color:#141414}
+.face .ft{display:flex;justify-content:space-between;align-items:end;margin:6px 6px 0;font-size:12px;color:#6b6b6b}
+.turn{background:none;border:0;padding:0 26px 0 0;font:inherit;color:#6b6b6b;cursor:pointer;position:relative}
+.turn::after{content:"";position:absolute;right:-8px;bottom:-14px;width:26px;height:26px;background:linear-gradient(135deg,transparent 50%,#141414 50%);border-radius:0 0 6px 0}
+.back{position:absolute;inset:0;transform:rotateY(180deg);display:flex;flex-direction:column;padding:22px 20px;background:#141414;color:#fff;border-color:#141414}
+.back p{margin:14px 0 0;font-size:15px;line-height:1.45;color:#d8d8d8}
+.back a{margin-top:auto;color:#fff;font-size:13px;text-transform:uppercase;letter-spacing:.05em}
+.back .turn{color:#9a9a9a;align-self:flex-end;margin-top:12px}
+.back .turn::after{background:linear-gradient(135deg,transparent 50%,var(--blue) 50%)}
+@media(max-width:760px){.sr{height:auto;padding:80px 0}.srh{position:relative;height:auto;margin-bottom:40px}.pol{position:relative;left:auto!important;top:auto!important;margin:0 auto 40px}}
+/* ask */
+.ask{min-height:100vh;display:grid;place-items:center;text-align:center;padding:120px 0}
+.ask .sub{margin:22px 0 40px;color:var(--mute)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;text-align:left;margin-top:8px}
+.step{background:rgba(255,255,255,.6);border:1px solid rgba(255,255,255,.8);border-radius:6px;padding:22px 20px 24px;display:flex;flex-direction:column;gap:10px;opacity:0;transform:translateY(30px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}
+.step.in{opacity:1;transform:none}
+.step .n{display:inline-grid;place-items:center;width:34px;height:34px;border-radius:4px;background:var(--blue);color:#fff;font-weight:700;font-size:13px}
+.step h3{font-size:24px;letter-spacing:-.02em;margin-top:18px}
+.step p{margin:0;font-size:14.5px;line-height:1.5;color:var(--mute)}
+.step small{margin-top:auto;padding-top:14px;border-top:1px solid rgba(13,21,51,.12);font-size:11px;text-transform:uppercase;letter-spacing:.05em}
+.pcta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:40px}
+@media(max-width:900px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+/* contact */
+.ct{padding:180px 0 170px}
+.ctg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:start}
+.ct h2{font-size:clamp(48px,6vw,92px);letter-spacing:-.04em}
+.ct .lead{margin:36px 0 0;max-width:420px;color:var(--mute);font-size:15px}
+form{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 22px}
+form label{display:grid;gap:8px;font-size:11.5px;text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+form .full{grid-column:1/-1}
+form input,form textarea{background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:15px Inter,sans-serif;padding:10px 0;min-height:44px;text-transform:none;letter-spacing:0}
+form textarea{min-height:90px;resize:vertical}
+form input::placeholder,form textarea::placeholder{color:var(--mute)}
+.chk{display:flex!important;grid-template-columns:none;align-items:center;gap:10px;text-transform:none!important;letter-spacing:0!important;font-size:13.5px!important;font-weight:400!important}
+.chk input{width:18px;min-height:18px;height:18px;accent-color:var(--blue)}
+.sendw{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.sendw .pill{background:#fff;padding:3px;border-radius:6px;color:#141414}
+.sendw .pill b{background:#fff;border-color:#141414}
+.sendw small{color:var(--mute);font-size:12.5px}
+@media(max-width:760px){.ctg,form{grid-template-columns:1fr}}
+/* outro */
+body.black{--bg:#000;--ink:#fff;--mute:#9a9a9a;--line:#222}
+.out{padding:110px 0 90px}
+.og{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,80px);align-items:center}
+.og h2{font-size:clamp(44px,6.4vw,100px);letter-spacing:-.04em;line-height:.95}
+.og p{margin:28px 0 34px;max-width:440px;color:var(--mute);font-size:16px}
+.ov{position:relative;justify-self:center;width:min(100%,460px);aspect-ratio:9/16;max-height:86vh;border-radius:6px;overflow:hidden;background:#000}
+.ov video{width:100%;height:100%;object-fit:cover;display:block}
+.ov .pill{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);opacity:0;pointer-events:none;transition:opacity .5s;color:#fff}
+.ov .pill b{background:#000}
+.ov.done .pill{opacity:1;pointer-events:auto}
+@media(max-width:760px){.og{grid-template-columns:1fr}.ov{max-height:none}}
+/* footer */
+footer{padding:40px 0 30px}
+.lt{font-size:clamp(52px,14.4vw,232px);font-weight:900;letter-spacing:-.05em;line-height:.85;white-space:nowrap;text-align:center}
+.fg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.55fr) minmax(0,.8fr);gap:40px;border-top:1px solid var(--line);margin-top:40px;padding-top:40px}
+.fg h3{font-size:22px;letter-spacing:-.02em}
+.fg .pls{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0 18px}
+.fg .pls .pill i{background:none;color:inherit;border:1.5px solid currentColor;width:28px;height:30px}
+.fg small{color:var(--mute);font-size:13px;line-height:1.5}
+.fn{display:grid;gap:8px;align-content:start}
+.fn a{font-size:28px;font-weight:800;letter-spacing:-.02em;text-transform:uppercase;text-decoration:none;border-bottom:3px solid currentColor;justify-self:start;line-height:1.05}
+.fn a:hover{color:var(--blue)}
+.fc{display:grid;gap:6px;align-content:start;font-size:15px}
+.fc .ul{border-bottom:1.5px solid currentColor;padding-bottom:4px;margin-top:10px}
+.fc img{width:96px;height:120px;object-fit:cover;object-position:50% 15%;border-radius:6px;margin-top:12px;background:#0a0a0a}
+.fb{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:80px;font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:860px){.fg{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}.tile,.hc>*{opacity:1;transform:none}.scrub .wd{opacity:1!important}}
+</style>
+</head>
+<body>
+<div class="dot" id="dot"></div>
+
+<header id="hd">
+  <div class="w">
+    <nav class="navr" aria-label="Main">
+      <a class="pill hide" href="#work"><b>Work</b></a>
+      <a class="pill hide" href="#process"><b>Process</b></a>
+      <a class="pill" href="#contact"><b>Start a project</b><i>→</i></a>
+    </nav>
+  </div>
+</header>
+<a class="logo" id="logo" href="#top" aria-label="Fahmy, back to top"><span class="ltr" aria-hidden="true"><span class="c"><i style="animation-delay:0.15s;transition-delay:0.000s">F</i><i style="transition-delay:0.000s">F</i></span><span class="c"><i style="animation-delay:0.22s;transition-delay:0.045s">A</i><i style="transition-delay:0.045s">A</i></span><span class="c"><i style="animation-delay:0.29s;transition-delay:0.090s">H</i><i style="transition-delay:0.090s">H</i></span><span class="c"><i style="animation-delay:0.36s;transition-delay:0.135s">M</i><i style="transition-delay:0.135s">M</i></span><span class="c"><i style="animation-delay:0.43s;transition-delay:0.180s">Y</i><i style="transition-delay:0.180s">Y</i></span></span></a>
+
+<a class="avail" href="https://wa.me/201110020679" target="_blank" rel="noopener"><span class="g"></span><span class="t">Available for new stores</span><b>WhatsApp ↗</b></a>
+
+<!-- HERO -->
+<section class="hero" id="top" data-bg="">
+  <div class="hin" id="hin">
+    <div id="tiles"></div>
+    <div class="hc">
+      <h1>Your store gets the visits. I make it get the orders.</h1>
+      <p>E-commerce web developer and co-founder of Boost &amp; Rank. I build Shopify and Vondera stores around one goal: more orders, and bigger ones, through upsell, cross-sell and CRO.</p>
+    </div>
+    <a class="pill scue" href="#work"><b>Scroll</b><i>↓</i></a>
+  </div>
+</section>
+
+<!-- WORK reel -->
+<section class="reel" id="work" data-bg="">
+  <div class="stage">
+    <div class="slides" id="slides"></div>
+    <div class="mask" id="mask"><h2 id="wordw">W<span id="oo">O</span>RK</h2></div>
+  </div>
+</section>
+
+<!-- WORK list -->
+<section class="wl" data-bg="dark">
+  <div class="w">
+    <h2 class="big2 scrub">Recent stores. Built to sell.</h2>
+    <div class="pgrid" id="pgrid"></div>
+    <div class="more"><a class="pill" href="#contact"><b>Start a project</b><i>→</i></a></div>
+  </div>
+</section>
+
+<!-- statement -->
+<section class="st" data-bg="">
+  <div class="w" id="rows">
+    <div class="row" data-d="-1"><h2>A store is</h2><div class="strip"><img src="img/pablo.webp" alt="" style="object-position:50% 40%"></div></div>
+    <div class="row" data-d="1"><div class="strip"><img src="img/heba.webp" alt="" style="object-position:50% 55%"></div><h2>a sales system</h2></div>
+    <div class="row" data-d="-1"><h2>not a</h2><div class="strip"><img src="img/zoka.webp" alt="" style="object-position:50% 45%"></div></div>
+    <div class="row" data-d="1"><div class="strip"><img src="img/sadn.webp" alt="" style="object-position:50% 45%"></div><h2>brochure</h2></div>
+  </div>
+</section>
+
+<!-- services -->
+<section class="sv" id="services" data-bg="">
+  <div class="w svh">
+    <h2>Start where you are</h2>
+    <p>Nobody really needs "a website". Brands come with a store that doesn't convert, a theme they've outgrown, or traffic that won't turn into orders. Here are the problems I'm hired to fix, and how I fix them.</p>
+  </div>
+  <div id="mqs"></div>
+</section>
+
+<!-- about -->
+<section class="ab" id="about" data-bg="">
+  <div class="w">
+    <h2 class="big2 scrub">One developer, from idea to orders.</h2>
+    <div class="abg">
+      <div class="ph1"><img src="img/fahmy.webp" alt="Fahmy at his desk"></div>
+      <div class="t">
+        <h3>I'm Fahmy, an e-commerce web developer and co-founder of Boost &amp; Rank.</h3>
+        <p>I build Shopify and Vondera stores around one number, the conversion rate, and around the part of the store that earns money: offers, bundles, upsell and cross-sell.</p>
+      </div>
+      <div class="t2">I've built and developed 60+ online stores for brands in Egypt and the region, from supplements and fashion to beauty, furniture and electronics, each one focused on the order.</div>
+      <div style="grid-column:1">
+        <div class="tools">
+          <div>Build<em>Shopify · Liquid · GraphQL API · Vondera</em></div>
+          <div>Convert<em>Upsell · Cross-sell · Bundles · CRO</em></div>
+          <div>Grow<em>SEO · Google · Meta · TikTok Ads</em></div>
+          <div>Languages<em>Arabic &amp; English storefronts</em></div>
+        </div>
+      </div>
+      <div class="stats">
+        <div><b>60+</b><small>Stores built and developed</small></div>
+        <div><b>2</b><small>Platforms · Shopify &amp; Vondera</small></div>
+        <div><b>AR / EN</b><small>Bilingual storefronts</small></div>
+        <div><b>B&amp;R</b><small>Co-founder · Boost &amp; Rank</small></div>
+      </div>
+      <a class="pill" href="#contact"><b>Let's work together</b><i>↓</i></a>
+    </div>
+  </div>
+</section>
+
+<!-- partners -->
+<section class="pt" id="partners" data-bg="">
+  <div class="w svh">
+    <h2>Partners</h2>
+    <p>The store is one part. These are the teams I work with, so a brand gets the platform, the content and the growth in one place.</p>
+  </div>
+  <div class="w ptg">
+    <article class="pc"><div class="lg"><img src="img/vondera.webp" alt="Vondera"></div><span class="up">Official partner · Platform</span><h3>Vondera</h3><p>Boost &amp; Rank is Vondera's partner for Google Ads and Meta Ads for its merchants, and I build and customize Vondera storefronts.</p></article>
+    <article class="pc"><div class="lg tnd"><b>TND</b><small>Production</small></div><span class="up">Partner · Content &amp; shoots</span><h3>TND Production</h3><p>Product shoots and content for the brands we build and grow.</p></article>
+    <article class="pc"><div class="lg bnr">Boost&nbsp;&amp;&nbsp;Rank<i>.</i></div><span class="up">My agency · Co-founder</span><h3>Boost &amp; Rank</h3><p>SEO, Google Ads, Meta Ads, TikTok Ads and web development for e-commerce brands, all under one plan.</p><a href="https://boostrank.net/" target="_blank" rel="noopener">boostrank.net ↗</a></article>
+  </div>
+</section>
+
+<!-- stores polaroids -->
+<section class="sr" id="stores" data-bg="">
+  <div class="srh"><h2 class="scrub">In their stores,<br>not my words.</h2></div>
+  <div id="pols"></div>
+</section>
+
+<!-- process -->
+<section class="ask" id="process" data-bg="sky">
+  <div class="w" style="width:100%">
+    <h2 class="big2 scrub">From link to launch.</h2>
+    <p class="sub">Four steps, one goal: a store that turns visits into orders.</p>
+    <div class="steps">
+      <div class="step"><span class="n">01</span><h3>Audit</h3><p>Send your store link. I go through it like a buyer and list where the orders leak: first screen, product page, offers, cart and speed.</p><small>Your store, reviewed</small></div>
+      <div class="step"><span class="n">02</span><h3>Plan</h3><p>We agree the pages, sections and offers: bundles, upsells and cross-sells, and what the store needs in Arabic and English.</p><small>Pages · Offers · Languages</small></div>
+      <div class="step"><span class="n">03</span><h3>Build</h3><p>I build it on Shopify or Vondera with custom sections, clean collections and a checkout ready for cash on delivery.</p><small>Shopify · Vondera</small></div>
+      <div class="step"><span class="n">04</span><h3>Launch &amp; grow</h3><p>The store goes live. If you want traffic too, Boost &amp; Rank runs SEO, Google Ads, Meta Ads and TikTok Ads for it.</p><small>With Boost &amp; Rank</small></div>
+    </div>
+    <div class="pcta"><a class="pill" id="checkbtn" href="https://wa.me/201110020679" target="_blank" rel="noopener"><b>Send your store link</b><i>→</i></a></div>
+  </div>
+</section>
+
+<!-- contact -->
+<section class="ct" id="contact" data-bg="navy">
+  <div class="w ctg">
+    <div>
+      <h2>Send a link.</h2>
+      <p class="lead">Your current store, a competitor you like, or a theme someone left unfinished. Send it, and we'll talk through what the store needs to sell more.</p>
+      <div class="ctsoc">
+        <a href="https://www.instagram.com/thenotorousfahmy/" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></span>@thenotorousfahmy</a>
+        <a href="https://www.facebook.com/search/top?q=Youssef%20Abdelkader%20Fahmy" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg></span>Youssef Abdelkader Fahmy</a>
+        <a href="https://wa.me/201110020679" target="_blank" rel="noopener"><span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1-1.2 2 .9c-.2 1.2-1.2 2-2.5 1.9C10.8 15.300 8.7 13.200 8.4 10c-.1-1.3.7-2.300 1.900-2.500l.9 2z" fill="currentColor" stroke="none"/></svg></span>+20 111 002 0679</a>
+      </div>
+    </div>
+    <form id="f" novalidate>
+      <label>Name<input id="fn" autocomplete="name" placeholder="Your name"></label>
+      <label>Email<input id="fe" type="email" autocomplete="email" placeholder="Your email"></label>
+      <label class="full">Link<input id="fl" type="url" inputmode="url" placeholder="Your store, Shopify or Vondera link"></label>
+      <label class="full">Message<textarea id="fm" placeholder="What should the store do better?"></textarea></label>
+      <label class="full chk"><input type="checkbox" id="fc"> I agree to be contacted on WhatsApp or email about my project.</label>
+      <div class="full sendw">
+        <a class="pill" id="send" href="https://wa.me/201110020679" target="_blank" rel="noopener"><b>Start the conversation</b><i>→</i></a>
+        <small id="fnote">Opens WhatsApp with your message filled in.</small>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- outro -->
+<section class="out" id="outro" data-bg="black">
+  <div class="w og">
+    <div>
+      <h2 class="scrub">That's a wrap.<br>Your store is next.</h2>
+      <p>Laptop's packed, but the next store starts with one message. Send your link and let's build something that sells.</p>
+      <a class="pill" href="https://wa.me/201110020679" target="_blank" rel="noopener"><b>Start a project</b><i>→</i></a>
+    </div>
+    <div class="ov" id="ov">
+      <video id="outv" src="img/fahmy-out.mp4" poster="img/fahmy-out.webp" muted playsinline preload="auto" aria-label="Fahmy packing up his laptop"></video>
+      <button type="button" class="pill" id="replay"><b>Replay</b><i>↻</i></button>
+    </div>
+  </div>
+</section>
+
+<!-- footer -->
+<footer data-bg="">
+  <div class="w">
+    <div class="lt" id="lt">LET'S TALK</div>
+    <div class="fg">
+      <div>
+        <h3>Need traffic too?</h3>
+        <div class="pls"><a class="pill" href="https://boostrank.net/" target="_blank" rel="noopener"><b>boostrank.net</b><i>↗</i></a></div>
+        <small>Boost &amp; Rank runs SEO, Google Ads, Meta Ads and TikTok Ads<br>for e-commerce brands, all under one plan.</small>
+        <h3 style="margin-top:44px">Social media</h3>
+        <div class="soc" style="margin-top:18px">
+          <a href="https://www.instagram.com/thenotorousfahmy/" target="_blank" rel="noopener" aria-label="Instagram @thenotorousfahmy" title="@thenotorousfahmy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a>
+          <a href="https://www.facebook.com/search/top?q=Youssef%20Abdelkader%20Fahmy" target="_blank" rel="noopener" aria-label="Facebook: Youssef Abdelkader Fahmy" title="Youssef Abdelkader Fahmy"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 21v-7.5h2.6l.4-3h-3V8.6c0-.9.3-1.5 1.5-1.5h1.6V4.4c-.3 0-1.2-.1-2.3-.1-2.3 0-3.8 1.4-3.8 3.9v2.3H8v3h2.5V21h3z"/></svg></a>
+          <a href="https://wa.me/201110020679" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9 9.5c.3 2 2.5 4.2 4.5 4.5l1-1.2 2 .9c-.2 1.2-1.2 2-2.5 1.9C10.8 15.300 8.7 13.200 8.4 10c-.1-1.3.7-2.300 1.900-2.500l.9 2z" fill="currentColor" stroke="none"/></svg></a>
+          <a href="mailto:yousseffahmyofficial@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></a>
+        </div>
+      </div>
+      <nav class="fn" aria-label="Footer"><a href="#work">Work</a><a href="#services">Services</a><a href="#about">About</a><a href="#partners">Partners</a><a href="#process">Process</a><a href="#contact">Contact</a></nav>
+      <div class="fc">
+        <a href="mailto:yousseffahmyofficial@gmail.com">yousseffahmyofficial@gmail.com</a>
+        <span style="color:var(--mute)">WhatsApp +20 111 002 0679</span>
+        <span class="ul">Shopify · Vondera · Co-founder, Boost &amp; Rank</span>
+        <span>E-commerce web developer · CRO · Upsell &amp; cross-sell</span>
+        <small>Supplements, fashion, beauty, perfume, furniture, electronics</small>
+        <img src="img/fahmy.webp" alt="Fahmy">
+      </div>
+    </div>
+    <div class="fb"><span>© <span id="yr">2026</span></span><span>Built by Fahmy</span></div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WA='201110020679';
+const P=[
+ {n:'Heba Konsoua',u:'https://hebakonsouahk.com/',img:'heba',m:['heba-m','heba-pdp'],ind:'Fashion',t:'Modest fashion store with a "Complete the look" rail that pairs pieces into outfits, and a product page where price, colors and sizes hang like clothing tags.'},
+ {n:'Pablo Vape',u:'https://pablovape.com/',img:'pablo',m:['pablo-load','pablo-m'],ind:'Vape',t:'A bold store designed from the Pablo logo, with a cloud loading screen, 225+ products, 18+ brands, 44 collections and ready-made bundles.'},
+ {n:'Ready Store',u:'https://mvbng0-e7.myshopify.com/',img:'ready',v:'readystore',ind:'Phones & gadgets',t:'Electronics store with an Apple feature-card rail, a shop-by-category grid and a "Just landed" showcase that previews each new arrival.'},
+ {n:'Avantic',u:'https://shop.avanticpharma.com/',img:'avantic',m:['v:avantic-m'],ind:'Vitamins',t:'Science-led vitamins and supplements store with product rails, bundles, a FAQ and separate Arabic and English product imagery.'},
+ {n:'Elhelow Style',u:'https://elhelow.com/',img:'elhelow',m:['v:elhelow-mv'],ind:'Office furniture',t:'Premium office furniture store with an interactive "Lights out" Black Friday section: move your finger or mouse to light up the deals.'},
+ {n:'Ork Supplements',u:'https://orksupplements.com/',img:'ork-deals',m:['ork-m'],ind:'Sports nutrition',t:'Sports nutrition store with custom Liquid sections, like a Black Friday "Rack up the deals" barbell slider with a live countdown and flip cards.'},
+ {n:'Niche Essences',u:'https://nicheessences.com/',img:'niche',m:['niche-m'],ind:'Perfume',t:'Luxury niche-perfume store with a calm, editorial storefront, perfume bundles and a "Selected scents" product rail.'},
+ {n:'SADN',u:'https://sadn.store/',img:'sadn',m:['sadn-m'],ind:'Jewellery',t:'Gold-plated jewellery brand redesigned from its logo, home page through product page, with clean collections and policies.'},
+ {n:'OX Muscle',u:'https://oxmuscleeg.com/',img:'ox',m:['ox-m'],ind:'Sports supplements',t:'Sports supplements store with a split hero of offers, a delivery and returns marquee, and shop-by-category tiles.'},
+ {n:'Yasmine Beauty Bar',u:'https://yasminebeautybar.com/',img:'yasmine',m:['yasmine-m'],ind:'Beauty',t:'Skincare and makeup store shopped by category, by concern and by brand, with best sellers and new arrivals.'},
+ {n:'Zoka',u:'https://zoka.co/',img:'zoka',m:['zoka-m'],ind:'Electronics',t:'Tech accessories and gaming gear with hot deals, last-piece and open-box collections in English and Arabic.'},
+ {n:'HUG',u:'https://hugstore.vondera.io/',img:'hug',m:['hug-m'],ind:'Loungewear · Vondera',t:'Cozy loungewear and pajama sets on Vondera, with a "Feels like a hug" stacked-photo hero.'},
+ {n:'ME Supplements',u:'https://mesupplements.vondera.io/',img:'me',m:['me-m'],ind:'Supplements · Vondera',t:'Supplements store on Vondera shopped by goal, with "Power Bundles" that stack products into one offer.'}
+];
+const devices='<svg viewBox="0 0 320 200" width="60%" aria-hidden="true">'+[0,1,2,3].map(i=>`<g transform="translate(${30+i*70} ${i%2?40:56})"><rect width="50" height="${i%2?110:94}" rx="10" fill="${i==1?'#fff':'rgba(255,255,255,.22)'}"/><rect x="6" y="9" width="38" height="${i%2?88:72}" rx="5" fill="${i==1?'#295bff':'rgba(255,255,255,.18)'}"/></g>`).join('')+'</svg>';
+const pic=(x,alt)=>x.v?`<video src="img/${x.v}.mp4" poster="img/${x.img}.webp" muted loop autoplay playsinline preload="metadata" aria-label="${esc(alt||'')}"></video>`:x.img?`<img src="img/${x.img}.webp" alt="${esc(alt||'')}" loading="lazy">`:`<div class="ph">${devices}</div>`;
+
+/* hero tiles: [img, left%, top%, width%, aspect] */
+const T=[['fahmy',8,14,7.4,.78],['heba-m',44.6,-3,7,.56],['ork-m',70.4,5,7.3,.6],['avantic',89.4,16,10,1.6],['zoka',27,37,7.1,1.4],['ox',78.2,40,3.6,1],['pablo',-1.5,51,7.4,1.15],['niche',13.6,67,10.6,1.7],['elhelow-m',53,79,6.8,.6],['sadn-m',81.5,63,7.6,.5],['yasmine',87,71,11,1.6]];
+$('#tiles').innerHTML=T.map(([im,l,t,w,a],i)=>`<div class="tile" style="left:${l}%;top:${t}%;width:${w}%;aspect-ratio:${a};transition-delay:${(i*.07).toFixed(2)}s" data-k="${(i%3+1)*6}"><div style="animation-delay:-${i*.8}s"><img src="img/${im}.webp" alt=""></div></div>`).join('');
+const mob=matchMedia('(max-width:700px)');
+const fitTiles=()=>$$('.tile').forEach((el,i)=>{el.style.display=mob.matches&&[4,5,8].includes(i)?'none':'';if(mob.matches)el.style.width=(parseFloat(T[i][3])*2.1)+'%';else el.style.width=T[i][3]+'%'});
+fitTiles();mob.addEventListener('change',fitTiles);
+const go=()=>document.body.classList.add('loaded');setTimeout(go,120);addEventListener('load',go);
+
+/* reel video */
+$('#slides').innerHTML='<video src="img/readystore.mp4" poster="img/ready.webp" muted loop autoplay playsinline preload="auto"></video>';
+
+/* project list */
+const phone=x=>`<div class="phone"><div class="scr">${x.m.map((m,i)=>m.startsWith('v:')?`<video class="${i?'':'on'}" src="img/${m.slice(2)}.mp4" poster="img/${m.slice(2).replace(/-mv$/,'-m')}.webp" muted loop autoplay playsinline preload="metadata" aria-label="${esc(x.n)} on mobile"></video>`:`<img class="${i?'':'on'}" src="img/${m}.webp" alt="${esc(x.n)} on mobile" loading="lazy">`).join('')}</div></div>`;
+const lay=['L','A','B','R','A','B','L','A','B','R','A','B','L'];
+$('#pgrid').innerHTML=P.map((x,i)=>{const tag=x.u?'a':'div',h=x.u?` href="${esc(x.u)}" target="_blank" rel="noopener"`:'';return `<${tag} class="pj ${lay[i]}"${h}><div class="media"><div class="im">${pic(x,x.n+' store home page')}</div>${x.m?phone(x):''}</div><h3>${esc(x.n)}</h3><p>${esc(x.t)}</p><div class="meta up">${esc(x.ind)}${x.u?' · Visit store ↗':''}</div></${tag}>`}).join('');
+
+/* services */
+const blue='<svg viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#295bff"/><circle cx="40" cy="40" r="30" fill="none" stroke="#fff" stroke-opacity=".35" stroke-width="2"/><path d="M40 20v40M20 40h40M26 26l28 28M54 26L26 54" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".9"/><circle cx="40" cy="40" r="5" fill="#fff"/></svg>';
+const SV=[
+ ['Shopify development','A store that looks like the theme.','A Shopify store built from your brand, not from a demo: custom Liquid sections, clean collections, fast product pages and a checkout ready for cash on delivery. Handed over so your team can edit it.',['Custom theme','Liquid sections','GraphQL API']],
+ ['Upsell & cross-sell','Every order stops at one product.','Bundles, complete-the-look rails, frequently-bought-together blocks and cart offers placed where buyers decide, so the average order grows without more ad spend.',['Bundles','Cart offers','Average order value']],
+ ['CRO','Visitors come. Orders don\'t.','I find where the store leaks, from the first screen to the order button, then fix the product page, trust, offer and speed in order of impact.',['Product page','Checkout','Conversion rate']],
+ ['Vondera stores','A Vondera store that looks like every other one.','Custom storefront and homepage sections on Vondera that match the brand and push the best sellers to the front.',['Storefront','Custom sections','Homepage']],
+ ['All-in-one growth','A developer, an ads agency and an SEO freelancer who never talk.','Through Boost & Rank, the store, SEO, Google Ads, Meta Ads and TikTok Ads run as one plan with one team, and every channel is judged by the orders it brings.',['SEO','Google Ads','Meta Ads','TikTok Ads']]
+];
+$('#mqs').innerHTML=SV.map(([n,pr,d,tg],i)=>{const one=`<span>${esc(n)} ${blue}</span>`;return `<div class="mq" style="border-top:1px solid var(--line)"><button type="button" class="mrow" aria-expanded="false" aria-controls="d${i}"><div class="track">${one.repeat(6)}</div></button><div class="det" id="d${i}"><div><div class="w dbox"><div><h3>${esc(n)}</h3><h4>${esc(pr)}</h4><p>${esc(d)}</p><div class="tags">${tg.map(t=>`<span>${esc(t)}</span>`).join('')}</div></div><a class="pill" href="#contact"><b>Start a project</b><i>→</i></a></div></div></div></div>`}).join('');
+$$('.mrow').forEach(b=>b.addEventListener('click',()=>{const m=b.parentElement;$$('.mq.open').forEach(o=>{if(o!==m){o.classList.remove('open');o.querySelector('.mrow').setAttribute('aria-expanded','false')}});m.classList.toggle('open');b.setAttribute('aria-expanded',m.classList.contains('open'))}));
+
+/* polaroids */
+const PO=[[P[1],7,12,-4],[P[0],68,30,3],[P[5],22,52,4],[P[6],62,72,-3]];
+$('#pols').innerHTML=PO.map(([x,l,t,r])=>`<div class="pol" style="left:${l}%;top:${t}%"><div class="in" style="transform:rotate(${r}deg)"><div class="face"><div class="pi">${pic(x,x.n)}</div><h4>${esc(x.n)}</h4><div class="ft"><span>Industry · ${esc(x.ind)}</span><button type="button" class="turn">Turn over</button></div></div><div class="face back"><h4 style="color:#fff;margin:0">${esc(x.n)}</h4><p>${esc(x.t)}</p><a href="${esc(x.u)}" target="_blank" rel="noopener">Visit the store ↗</a><button type="button" class="turn">Turn back</button></div></div></div>`).join('');
+$$('.pol').forEach(p=>p.querySelectorAll('.turn').forEach(b=>b.addEventListener('click',()=>{p.classList.toggle('f');const r=p.querySelector('.in');const base=r.style.transform.replace(/ rotateY\(180deg\)/,'');r.style.transform=p.classList.contains('f')?base+' rotateY(180deg)':base})));
+
+/* process */
+const sio=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');sio.unobserve(e.target)}}),{threshold:.2});
+$$('.step').forEach((el,i)=>{el.style.transitionDelay=(i*.12)+'s';sio.observe(el)});
+$('#checkbtn').href=`https://wa.me/${WA}?text=`+encodeURIComponent('Hi Fahmy, here is my store link for a review: ');
+
+/* contact -> WhatsApp */
+const fn=$('#fn'),fe=$('#fe'),fl=$('#fl'),fm=$('#fm'),fc=$('#fc'),send=$('#send'),note=$('#fnote');
+const upd=()=>{const L=['Hi Fahmy,'];if(fn.value.trim())L.push('Name: '+fn.value.trim());if(fe.value.trim())L.push('Email: '+fe.value.trim());if(fl.value.trim())L.push('Link: '+fl.value.trim());if(fm.value.trim())L.push(fm.value.trim());send.href=`https://wa.me/${WA}?text=`+encodeURIComponent(L.join('\n'))};
+[fn,fe,fl,fm].forEach(i=>i.addEventListener('input',upd));
+send.addEventListener('click',e=>{if(!fc.checked){e.preventDefault();note.textContent='Please tick the box first, then press again.';note.style.color='#ff8a8a'}else{note.textContent='Opens WhatsApp with your message filled in.';note.style.color=''}});
+$('#f').addEventListener('submit',e=>e.preventDefault());
+$('#yr').textContent=new Date().getFullYear();
+
+/* scrub words */
+$$('.scrub').forEach(el=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w))f.append(w);else{const s=document.createElement('span');s.className='wd';s.textContent=w;f.append(s)}});c.replaceWith(f)}else if(c.nodeType===1&&c.tagName!=='BR')walk(c)})};walk(el)});
+
+/* outro video */
+{const v=$('#outv'),ov=$('#ov');const play=()=>{ov.classList.remove('done');v.currentTime=0;v.play().catch(()=>{})};
+v.addEventListener('ended',()=>{ov.classList.add('done');v.currentTime=0});$('#replay').addEventListener('click',play);
+new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)play()}),{threshold:.55}).observe(ov)}
+/* project reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+$$('.pj').forEach(p=>io.observe(p));
+
+/* scroll engine */
+const hin=$('#hin'),hero=$('.hero'),reel=$('.reel'),mask=$('#mask'),oo=$('#oo'),hd=$('#hd'),rows=$$('.row'),lt=$('#lt');
+const secs=$$('[data-bg]');const slidesEl=$('#slides');const cl=c=>Math.min(1,Math.max(0,c));
+let ox=0,oy=0;const origin=()=>{const m=mask.getBoundingClientRect(),o=oo.getBoundingClientRect();ox=o.left-m.left+o.width*.1;oy=o.top-m.top+o.height*.5;mask.style.transformOrigin=`${ox}px ${oy}px`};
+let cur='';
+const tick=()=>{const y=scrollY,vh=innerHeight;
+ if(y<hero.offsetHeight+50)hin.style.transform=`translateY(${y}px)`;
+ hd.classList.toggle('min',y>60);
+ const r=reel.getBoundingClientRect(),p=cl(-r.top/(r.height-vh));
+ if(r.top<vh&&r.bottom>0){const z=cl((p-.08)/.62);mask.style.transform=`scale(${1+Math.pow(z,3)*90})`;const mo=p>.7?cl(1-(p-.7)/.12):1;mask.style.opacity=String(mo);slidesEl.style.filter=`brightness(${(.42+.58*(1-mo)).toFixed(2)}) contrast(1.15)`}
+ $$('.scrub').forEach(el=>{const b=el.getBoundingClientRect();if(b.top>vh||b.bottom<0)return;const pr=cl((vh*.92-b.top)/(vh*.5)),w=el.querySelectorAll('.wd'),n=w.length;w.forEach((s,i)=>{const t=cl(pr*(n+1.5)-i);s.style.opacity=(.15+.85*t).toFixed(3);s.style.transform=`translateY(${((1-t)*14).toFixed(1)}px)`})});
+ rows.forEach(rw=>{const b=rw.getBoundingClientRect();if(b.top>vh||b.bottom<0)return;const pr=cl((vh-b.top)/(vh*.8));rw.style.transform=`translateX(${(1-pr)*12*rw.dataset.d}vw)`});
+ if(lt){const b=lt.getBoundingClientRect();if(b.top<vh){const pr=cl((vh-b.top)/(vh*.6));lt.style.transform=`translateY(${(1-pr)*60}px)`;lt.style.opacity=.2+.8*pr}}
+ let bg='';for(const s of secs){const b=s.getBoundingClientRect();if(b.top<=vh*.5&&b.bottom>vh*.5){bg=s.dataset.bg;break}}
+ if(bg!==cur){document.body.classList.remove('dark','sky','navy','black');if(bg)document.body.classList.add(bg);cur=bg}
+};
+let raf=0;addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true});
+addEventListener('resize',()=>{origin();tick()});
+document.fonts&&document.fonts.ready.then(()=>{origin();tick()});origin();tick();
+
+/* hero mouse parallax + cursor dot */
+const dot=$('#dot');let mx=0,my=0,dx=0,dy=0;
+addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY;dot.style.opacity=1;if(scrollY<innerHeight){const cx=(mx/innerWidth-.5),cy=(my/innerHeight-.5);$$('.tile').forEach(t=>{t.style.translate=`${(-cx*t.dataset.k).toFixed(1)}px ${(-cy*t.dataset.k).toFixed(1)}px`})}});
+document.addEventListener('mouseover',e=>{const m=e.target.closest('.pj .media');if(m){dot.classList.remove('big');dot.classList.add('click');dot.textContent=m.closest('a')?'CLICK':'WATCH'}else{dot.classList.remove('click');dot.textContent='';dot.classList.toggle('big',!!e.target.closest('a,button,textarea,input'))}});
+setInterval(()=>$$('.phone .scr').forEach(sc=>{const k=[...sc.children];if(k.length<2)return;const i=k.findIndex(c=>c.classList.contains('on'));k[i].classList.remove('on');k[(i+1)%k.length].classList.add('on')}),3200);
+{const lg=$('#logo');setInterval(()=>{lg.classList.add('roll');setTimeout(()=>lg.classList.remove('roll'),1700)},4200)}
+const loop=()=>{dx+=(mx-dx)*.18;dy+=(my-dy)*.18;dot.style.transform=`translate(${dx}px,${dy}px)`;requestAnimationFrame(loop)};loop();
+}
+</script>
+</body>
+</html>
